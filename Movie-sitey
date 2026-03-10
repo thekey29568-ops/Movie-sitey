@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>All Movies Hub</title>
+
+<style>
+body{
+font-family: Arial;
+background:#111;
+color:white;
+text-align:center;
+}
+
+h1{
+margin:20px;
+}
+
+.movies{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.movie{
+margin:10px;
+width:200px;
+}
+
+.movie img{
+width:100%;
+border-radius:10px;
+}
+
+.movie h3{
+font-size:16px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎬 All Movies Collection</h1>
+
+<div class="movies" id="movies"></div>
+
+<script>
+
+const API_KEY = "YOUR_API_KEY";
+
+const url = `https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}`;
+
+fetch(url)
+.then(res => res.json())
+.then(data => {
+
+const moviesDiv = document.getElementById("movies");
+
+data.results.forEach(movie => {
+
+const movieEl = document.createElement("div");
+movieEl.classList.add("movie");
+
+movieEl.innerHTML = `
+<img src="https://image.tmdb.org/t/p/w500${movie.poster_path}">
+<h3>${movie.title}</h3>
+`;
+
+moviesDiv.appendChild(movieEl);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
